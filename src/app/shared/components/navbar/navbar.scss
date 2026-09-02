@@ -6,6 +6,37 @@
     top: 0;
     z-index: 1000;
 }
+.brand {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  margin-bottom: 24px;
+}
+
+
+.brand-icon {
+  width: 40px;
+  height: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 12px;
+
+  background: linear-gradient(
+    135deg,
+    #2764ff,
+    #4a3df3
+  );
+
+  color: white;
+
+  font-size: 25px;
+  font-weight: 700;
+}
 .navbar-container{
     max-width: 1200px;
     height: 72px;
@@ -13,23 +44,15 @@
     padding: 0 24px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: space-evenly;
 }
-.logo{
-    font-size: 24px;
-    font-weight: 700;
-    text-decoration: none;
-    letter-spacing: -0.5px;
-}
-.logo span{
-    color: #2563eb;
-}
+
 .nav-links{
     display: flex;
     align-items: center;
     gap: 36px;
-    margin-left: auto;
-    margin-right: 48px;
+    // margin-left: auto;
+    // margin-right: 48px;
 }
 .nav-links a{
     color: #4b5563;

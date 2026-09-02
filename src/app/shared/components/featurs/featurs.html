@@ -1,0 +1,130 @@
+<section>
+    <div class="features-section">
+        <div class="section-header">
+             <h2>Everything You Need to Succeed</h2>
+         <p>
+      Powerful tools designed specifically for international students navigating
+      the U.S. job market.
+    </p>
+
+        </div>
+       
+ 
+    <div class="features-grid">
+        <div class="feature-card" *ngFor="let feature of features">
+            <div class="icon-container">
+                 <svg
+          *ngIf="feature.icon === 'briefcase'"
+          viewBox="0 0 24 24"
+          class="icon"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round">
+
+          <rect x="3" y="7" width="18" height="13" rx="2"></rect>
+          <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+          <path d="M3 11h18"></path>
+          <path d="M10 11v2h4v-2"></path>
+
+        </svg>
+
+
+        <!-- Clock -->
+        <svg
+          *ngIf="feature.icon === 'clock'"
+          viewBox="0 0 24 24"
+          class="icon"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round">
+
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M12 7v5l3 2"></path>
+
+        </svg>
+
+
+        <!-- Document -->
+        <svg
+          *ngIf="feature.icon === 'document'"
+          viewBox="0 0 24 24"
+          class="icon"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round">
+
+          <path d="M6 3h9l4 4v14H6z"></path>
+          <path d="M14 3v5h5"></path>
+          <path d="M9 12h6"></path>
+          <path d="M9 16h6"></path>
+
+        </svg>
+
+
+        <!-- Users -->
+        <svg
+          *ngIf="feature.icon === 'users'"
+          viewBox="0 0 24 24"
+          class="icon"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round">
+
+          <circle cx="9" cy="8" r="3"></circle>
+          <path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"></path>
+          <path d="M16 5a3 3 0 0 1 0 6"></path>
+          <path d="M18 14c1.8.8 3 2.5 3 4.5"></path>
+
+        </svg>
+
+
+        <!-- Message -->
+        <svg
+          *ngIf="feature.icon === 'message'"
+          viewBox="0 0 24 24"
+          class="icon"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round">
+
+          <path d="M4 5h16v11H8l-4 4V5z"></path>
+
+        </svg>
+
+
+        <!-- Analytics -->
+        <svg
+          *ngIf="feature.icon === 'analytics'"
+          viewBox="0 0 24 24"
+          class="icon"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round">
+
+          <path d="M4 20V10"></path>
+          <path d="M10 20V4"></path>
+          <path d="M16 20v-7"></path>
+          <path d="M22 20H2"></path>
+
+        </svg>
+            </div>
+            <div class="feature-content">
+                <h3>{{feature.title}}</h3>
+                <p>{{feature.description}}</p>
+            </div>
+        </div>
+    </div>
+       </div>
+</section>

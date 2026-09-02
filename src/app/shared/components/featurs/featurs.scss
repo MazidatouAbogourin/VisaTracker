@@ -1,0 +1,196 @@
+.features-section {
+  width: 100%;
+  padding: 32px 22px 70px;
+  box-sizing: border-box;
+  background: #ffffff;
+  text-align: center;
+}
+
+
+
+
+
+.section-header {
+  max-width: 850px;
+  margin: 0 auto 80px;
+  text-align: center;
+}
+
+.section-header h2 {
+  margin: 0 0 18px;
+
+  font-size: 44px;
+  line-height: 1.15;
+  font-weight: 700;
+
+  color: #071b3a;
+
+  letter-spacing: -1px;
+}
+
+.section-header p {
+  max-width: 800px;
+  margin: 0 auto;
+
+  font-size: 24px;
+  line-height: 1.45;
+  font-weight: 400;
+
+  color: #405b7a;
+}
+
+
+
+
+.features-grid {
+  width: 100%;
+  max-width: 1395px;
+
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 40px;
+}
+
+
+
+.feature-card {
+  min-height: 278px;
+
+  padding: 30px;
+
+  box-sizing: border-box;
+
+  border: 1px solid #dce2ea;
+  border-radius: 17px;
+
+  background: #ffffff;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-3px);
+
+  border-color: #cbd5e1;
+
+  box-shadow:
+    0 8px 25px rgba(15, 23, 42, 0.07);
+}
+
+
+
+
+.icon-container {
+  width: 60px;
+  height: 60px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 25px;
+
+  border-radius: 13px;
+
+  background: #dce8ff;
+
+  color: #1260ff;
+}
+
+.icon {
+  width: 31px;
+  height: 31px;
+}
+
+
+
+
+.feature-content h3 {
+  margin: 0 0 13px;
+
+  font-size: 25px;
+  line-height: 1.25;
+  font-weight: 600;
+
+  color: #071b3a;
+}
+
+.feature-content p {
+  margin: 0;
+
+  font-size: 20px;
+  line-height: 1.5;
+
+  color: #405b7a;
+}
+
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 1000px) {
+
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .section-header {
+    margin-bottom: 55px;
+  }
+
+  .section-header h2 {
+    font-size: 38px;
+  }
+
+  .section-header p {
+    font-size: 21px;
+  }
+
+}
+
+
+
+@media (max-width: 650px) {
+
+  .features-section {
+    padding: 25px 16px 50px;
+  }
+
+  .section-header {
+    margin-bottom: 40px;
+  }
+
+  .section-header h2 {
+    font-size: 32px;
+  }
+
+  .section-header p {
+    font-size: 18px;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .feature-card {
+    min-height: auto;
+    padding: 25px;
+  }
+
+  .feature-content h3 {
+    font-size: 22px;
+  }
+
+  .feature-content p {
+    font-size: 17px;
+  }
+
+}
