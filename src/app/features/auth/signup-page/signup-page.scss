@@ -1,0 +1,124 @@
+.signup-container{
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f5f7fa;
+}
+.signup-card{
+    width: 380px;
+    background-color: #fff;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    text-align: center;
+}
+
+
+.brand {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1rem;
+justify-content: center;
+  margin-bottom: 24px;
+}
+
+
+.brand-icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  color: white;
+  background: linear-gradient(
+    135deg,
+    #2764ff,
+    #4a3df3
+  );
+}
+.subtitle{
+    color: #6c757d;
+    margin-bottom: 1.5rem;
+}
+form{
+    text-align: left;
+    label{
+        font-size: 14px;
+        font-weight: 600;
+        margin-top: 1rem;
+        display: block;
+    }
+    input{
+        width: 100%;
+        padding: 10px;
+        margin-top: 6px;
+        border: 1px solid #dcdcdc;
+        border-radius: 6px;
+        font-size: 14px;
+    }
+}
+
+.options{
+    margin-top: 20px;
+    text-align: left;
+    margin-left: 0;
+    input{
+        width: 25px;
+    }
+    
+    a{
+        text-decoration: none;
+    }
+
+}
+
+.btn-primary{
+    width: 100%;
+    padding: 12px;
+    background: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    margin-top: 10px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+.divider{
+    margin: 1.5rem 0;
+    text-align: center;
+    position: relative;
+    span{
+        background: #fff;
+        padding: 0 10px;
+        position: relative;
+        color: #6c757d;
+        z-index: 1;
+    }
+    &::before,
+    &::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        width: 45%;
+        height: 1px;
+        background: #ddd;
+    }
+    &::before{
+        left: 0;
+    }
+    &::after{
+        right: 0;
+    }
+}
+
+.signup-text{
+    margin-top: 1.5rem;
+    color: #6c757d;
+    .signup-link{
+        color: #007bff;
+        cursor: pointer;
+    }
+}

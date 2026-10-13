@@ -14,23 +14,46 @@
     text-align: center;
 }
 
-.logo{
-    margin-bottom: 1rem;
-    .logo-circle{
-        width: 60px;
-        height: 60px;
-        background-color: #007bff;
-        color: #fff;
-        border-radius: 50%;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        font-size: 28px;
-        font-weight: bold;
-        margin: 0 auto;
-    }
+// .logo{
+//     margin-bottom: 1rem;
+//     .logo-circle{
+//         width: 60px;
+//         height: 60px;
+//         background-color: #007bff;
+//         color: #fff;
+//         border-radius: 50%;
+//         display: flex;
+//         justify-content: center;
+//         align-items: center;
+//         font-size: 28px;
+//         font-weight: bold;
+//         margin: 0 auto;
+//     }
+// }
+
+.brand {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1rem;
+justify-content: center;
+  margin-bottom: 24px;
 }
 
+
+.brand-icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  color: white;
+  background: linear-gradient(
+    135deg,
+    #2764ff,
+    #4a3df3
+  );
+}
 .subtitle{
     color: #6c757d;
     margin-bottom: 1.5rem;
