@@ -1,0 +1,155 @@
+$primary-color: #2563eb;
+$text-color: #1f2937;
+$muted-color: #64748b;
+$border-color: #e5e7eb;
+.topbar{
+    height: 86px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 28px;
+    background-color: #ffffff;
+    border-bottom: 1px solid $border-color;
+    box-sizing: border-box;
+    .topbar-search{
+        width: 400px;
+        height: 44px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 0 15px;
+        background-color: #f3f4f6;
+        border-radius: 12px;
+         .search-icon {
+             font-size: 24px;
+            color: $muted-color;
+        }
+        input{
+            flex: 1;
+            min-width: 0;
+            border: none;
+            outline: none;
+            background: transparent;
+            font-size: 15px;
+            color: $text-color;
+              &::placeholder {
+        color: $muted-color;
+      }
+        }
+
+
+    }
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+  }
+.icon-button {
+    position: relative;
+
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    background: transparent;
+
+    color: $text-color;
+    font-size: 25px;
+
+    cursor: pointer;
+  }
+   .notification-button {
+    svg {
+    width: 20px;
+    height: 20px;
+    stroke-width: 1.8;
+    flex-shrink: 0;
+    color: #64748b;
+  }
+    .notification-dot {
+      position: absolute;
+
+      top: 3px;
+      right: 3px;
+
+      width: 9px;
+      height: 9px;
+
+      border-radius: 50%;
+      background-color: #ef4444;
+    }
+  }
+ .topbar-divider {
+    width: 1px;
+    height: 42px;
+    background-color: $border-color;
+  }
+
+  .user-profile{
+     display: flex;
+    align-items: center;
+    gap: 12px;
+    .user-avatar{
+        width: 42px;
+        height: 42px;
+        display: flex;
+        align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: linear-gradient(
+        135deg,
+        #2563eb,
+        #4f46e5
+      );
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 600;
+
+    }
+    .user-info{
+        display: flex;
+      flex-direction: column;
+      gap: 3px;
+      .user-name {
+        font-size: 15px;
+        font-weight: 600;
+        color: $text-color;
+      }
+      .user-email {
+        font-size: 13px;
+        color: $muted-color;
+      }
+
+    }
+
+  }
+
+}
+
+// Responsive styling
+@media (max-width: 768px) {
+  .topbar {
+    padding: 0 15px;
+
+    .topbar-search {
+      width: auto;
+      flex: 1;
+      margin-right: 12px;
+    }
+
+    .topbar-actions {
+      gap: 10px;
+    }
+
+    .user-info,
+    .topbar-divider {
+      display: none;
+    }
+  }
+}

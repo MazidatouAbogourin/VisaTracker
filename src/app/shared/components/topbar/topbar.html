@@ -1,0 +1,24 @@
+<header class="topbar">
+    <div class="topbar-search">
+        <span class="search-icon">⌕</span>
+        <input type="text"  placeholder="Search applications, contacts..."/>
+
+    </div>
+    <div class="topbar-actions">
+        <button class="icon-button" aria-label="Dark mode" (click)="onClick()">
+             <span>{{ dark() ? '☀' : '☾' }} </span>
+        </button>
+        <button class="icon-button notification-button" aria-label="Notifications"> 
+             <svg lucideBell></svg>
+             <span class="notification-dot"></span>
+        </button>
+            <div class="topbar-divider"></div>
+            <div class="user-profile">
+                <div class="user-avatar">JD</div>
+                <div class="user-info">
+                    <span class="user-name">John Doe</span>
+                    <span class="user-email">john@example.com</span>
+                </div>
+            </div>
+    </div>
+</header>
