@@ -1,0 +1,11 @@
+<section class="stats-container">
+    @for( stat of stats; track stat.title){
+        <app-stat-card
+        [title]="stat.title"
+        [value]="stat.value"
+        [trend]="stat.trend"
+        [color]="stat.color"
+        [icon]="stat.icon">
+    </app-stat-card>
+    }
+</section>

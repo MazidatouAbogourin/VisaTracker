@@ -1,0 +1,33 @@
+<div class="stat-card">
+    <div class="stat-header">
+         <div class="icon-wrapper" [ngClass]="color()">
+                         
+
+           @switch (icon()) {
+              @case ("briefcase-business") {
+      <svg lucideBriefcaseBusiness ></svg>
+    }
+             @case ("lucideBell") {
+      <svg lucideBell></svg>
+    }
+    @case ("message-square") {
+       <svg lucideMessageSquare></svg>
+    }
+    @case ("award") {
+       <svg lucideAward></svg>
+    }
+    @case ("clock") {
+       <svg  lucideClock></svg>
+    }
+  }
+         
+  <svg award></svg>
+         </div>
+         <span class="trend">{{trend()}}</span>
+    </div>
+    <div class="stat-info">
+        <h2>{{value()}}</h2>
+        
+        <p>{{title()}}</p>
+    </div>
+</div>

@@ -1,0 +1,70 @@
+
+<div class="tasks-card">
+  <div class="card-header">
+    <div>
+      <h3>Upcoming Tasks</h3>
+      <p>Stay on top of your priorities</p>
+    </div>
+
+    <a href="#">View all</a>
+  </div>
+
+  <div class="tasks-list">
+    @for (task of tasks; track task.id) {
+      <div class="task-item"  [ngClass]="task.priority.toLowerCase()">
+
+        <div class="task-content" 
+          [ngClass]="task.priority.toLowerCase()">
+    
+         
+          @if(task.priority.toLowerCase() == 'high'){
+
+            <span class="red">
+                <svg lucideCircleArrowDown ></svg> 
+
+            </span>
+            
+          }
+          @else if(task.priority.toLowerCase() == 'low'){
+
+            <span class="brow">
+                <svg lucideCalendar1></svg> 
+
+            </span>
+            
+          }
+
+          @else{
+
+            
+            <span class="yellow">
+                <svg lucideCalendar1></svg> 
+
+            </span>
+            
+          }
+
+          <div class="task-info">
+            <h4 [class.completed]="task.completed">
+              {{ task.title }}
+            </h4>
+            <span class="due-date">
+             
+              {{ task.dueDate }}
+            </span>
+          </div>
+        </div>
+
+        <!-- <span
+          class="priority"
+          [ngClass]="task.priority.toLowerCase()"
+        >
+          {{ task.priority }}
+        </span> -->
+
+      </div>
+    } @empty {
+      <p class="empty-state">No upcoming tasks. You're all caught up!</p>
+    }
+  </div>
+</div>

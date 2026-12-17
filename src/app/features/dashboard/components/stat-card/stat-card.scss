@@ -1,0 +1,86 @@
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 150px;
+  padding: 24px;
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  }
+
+  .stat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    .icon-wrapper {
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      svg {
+    width: 22px;
+    height: 22px;
+    stroke-width: 2;
+    display: block;
+  }
+
+      &.applications {
+        background-color: #eff6ff;
+        color: #2563eb;
+      }
+
+      &.interviews {
+        background-color: #f0fdf4;
+        color: #16a34a;
+      }
+
+      &.offers {
+        background-color: #faf5ff;
+        color: #9333ea;
+      }
+
+      &.opt {
+        background-color: #fff7ed;
+        color: #ea580c;
+      }
+    }
+
+    .trend {
+      padding: 5px 10px;
+      border-radius: 20px;
+      background-color: #f0fdf4;
+      color: #16a34a;
+      font-size: 12px;
+      font-weight: 600;
+    }
+  }
+
+  .stat-info {
+    margin-top: 22px;
+
+    h2 {
+      margin: 0 0 6px;
+      color: #111827;
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    p {
+      margin: 0;
+      color: #6b7280;
+      font-size: 14px;
+      font-weight: 500;
+    }
+  }
+}

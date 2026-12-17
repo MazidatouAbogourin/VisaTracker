@@ -1,0 +1,75 @@
+.applications-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+  padding: 24px;
+  width: 100%;
+  box-sizing: border-box;
+   overflow-x: auto;
+    height: 100%;
+  box-sizing: border-box;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+
+  h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1f2937;
+    margin: 0;
+  }
+
+  a {
+    color: #4f46e5;
+    font-size: 13px;
+    text-decoration: none;
+  }
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+   min-width: 600px;
+
+  th {
+    color: #9ca3af;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 12px;
+  }
+
+  td {
+    color: #374151;
+    font-size: 13px;
+    padding: 16px 12px;
+    border-top: 1px solid #f1f5f9;
+  }
+}
+.status {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+
+  &.interview {
+    background: #dcfce7;
+    color: #15803d;
+  }
+
+  &.applied {
+    background: #dbeafe;
+    color: #1d4ed8;
+  }
+
+  &.rejected {
+    background: #fee2e2;
+    color: #b91c1c;
+  }
+}
+

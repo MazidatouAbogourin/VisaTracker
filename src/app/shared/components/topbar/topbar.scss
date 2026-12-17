@@ -3,8 +3,13 @@ $text-color: #1f2937;
 $muted-color: #64748b;
 $border-color: #e5e7eb;
 .topbar{
+    position: fixed;
+    top: 0;
+    left: 290px;
+    width: calc(100% - 290px);
     height: 86px;
-    width: 100%;
+    z-index: 999;
+
     display: flex;
     align-items: center;
     justify-content: space-between;

@@ -1,0 +1,27 @@
+<div class="applications-card">
+    <div class="card-header">
+        <h3>Recent Applications</h3>
+        <a href="#"> View all </a>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>Company</th>
+                <th>Position</th>
+                <th>Status</th>
+                 <th>Applied Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for(application of applications; track application.company){
+                <tr>
+                      <td>{{ application.company }}</td>
+                     <td>{{ application.role }}</td>
+                        <td><span class="status" [ngClass]="application.status.toLowerCase()"> {{ application.status }}</span></td>
+                    <td>{{ application.date }}</td>
+
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
