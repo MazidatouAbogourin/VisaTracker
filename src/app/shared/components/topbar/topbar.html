@@ -5,9 +5,11 @@
 
     </div>
     <div class="topbar-actions">
-        <button class="icon-button" aria-label="Dark mode" (click)="onClick()">
-             <span>{{ dark() ? '☀' : '☾' }} </span>
-        </button>
+        <button class="icon-button" aria-label="Toggle dark mode"
+                 (click)="dark.update(prev => !prev)">
+  <span>{{ dark() ? '☀' : '☾' }}</span>
+</button>
+
         <button class="icon-button notification-button" aria-label="Notifications"> 
              <svg lucideBell></svg>
              <span class="notification-dot"></span>

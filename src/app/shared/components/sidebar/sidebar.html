@@ -4,36 +4,59 @@
         <span class="logo-name">VisaPath</span>
     </div>
     <nav class="sidebar-nav">
-        <div class="nav-item active">
-            <svg lucideLayoutDashboard></svg>
-            <span>Dashboard</span>
-        </div>
-        <div class="nav-item">
-           <svg lucideBriefcaseBusiness></svg> 
-             <span>Job Tracker</span> 
-        </div>
-        <div class="nav-item">
-             <svg lucideClock></svg>
-      <span>OPT Timeline</span>
-        </div>
-        <div class="nav-item">
-      <svg lucideFileText></svg>
-      <span>Resume Analyzer</span>
-    </div>
-     <div class="nav-item">
-       <svg lucideMessageSquare></svg>
-      <span>Networking CRM</span>
-    </div>
-       <div class="nav-item">
-  <svg lucideChartNoAxesCombined></svg>
-      <span>Analytics</span>
-    </div>
 
- <div class="nav-item">
-      <svg lucideSettings></svg>
-      <span>Settings</span>
-    </div>
-    </nav>
+  <a class="nav-item"
+     routerLink="/welcome"
+     routerLinkActive="active"
+     [routerLinkActiveOptions]="{ exact: true }">
+    <svg lucideLayoutDashboard></svg>
+    <span>Dashboard</span>
+  </a>
+
+  <a class="nav-item"
+     routerLink="/jobTracker"
+     routerLinkActive="active">
+    <svg lucideBriefcaseBusiness></svg>
+    <span>Job Tracker</span>
+  </a>
+
+  <a class="nav-item"
+     routerLink="/optTimeline"
+     routerLinkActive="active">
+    <svg lucideClock></svg>
+    <span>OPT Timeline</span>
+  </a>
+
+  <a class="nav-item"
+     routerLink="/resumeAnalyzer"
+     routerLinkActive="active">
+    <svg lucideFileText></svg>
+    <span>Resume Analyzer</span>
+  </a>
+
+  <a class="nav-item"
+     routerLink="/networking"
+     routerLinkActive="active">
+    <svg lucideMessageSquare></svg>
+    <span>Networking CRM</span>
+  </a>
+
+  <a class="nav-item"
+     routerLink="/analytics"
+     routerLinkActive="active">
+    <svg lucideChartNoAxesCombined></svg>
+    <span>Analytics</span>
+  </a>
+
+  <a class="nav-item"
+     routerLink="/settings"
+     routerLinkActive="active">
+    <svg lucideSettings></svg>
+    <span>Settings</span>
+  </a>
+
+</nav>
+    
     <div class="sidebar-footer">
          <div class="nav-item logout">
         <svg lucideLogOut></svg>

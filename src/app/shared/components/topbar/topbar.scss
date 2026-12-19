@@ -2,13 +2,22 @@ $primary-color: #2563eb;
 $text-color: #1f2937;
 $muted-color: #64748b;
 $border-color: #e5e7eb;
+:host {
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 290px;
+  right: 0;
+  height: 86px;
+  z-index: 1000;
+}
 .topbar{
     position: fixed;
     top: 0;
     left: 290px;
     width: calc(100% - 290px);
     height: 86px;
-    z-index: 999;
+    // z-index: 999;
 
     display: flex;
     align-items: center;

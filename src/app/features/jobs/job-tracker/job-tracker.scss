@@ -1,0 +1,449 @@
+:host {
+  display: block;
+  width: calc(100% - 290px);
+  margin-left: 290px;
+  padding-top: 86px;
+  padding-left: 50px;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.job-tracker{
+  
+   display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  box-sizing: border-box;
+
+  
+}
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+
+  .header-info {
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      color: #111827;
+      margin: 0 0 8px;
+    }
+
+    p {
+      font-size: 16px;
+      color: #6b7280;
+      margin: 0;
+    }
+  }
+
+  .add-job-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+
+    &:hover {
+      background: #1d4ed8;
+    }
+  }
+}
+
+.filters {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+
+  .filter-btn,
+  select {
+    height: 40px;
+    padding: 0 16px;
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 9px;
+    font-size: 14px;
+    color: #111827;
+    cursor: pointer;
+  }
+
+  .filter-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    &:hover {
+      background: #f3f4f6;
+    }
+  }
+
+  select {
+    min-width: 145px;
+  }
+}
+
+.kanban-board {
+    display: grid;
+  grid-template-columns: repeat(5, minmax(260px, 1fr));
+  gap: 16px;
+
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+ }
+
+.kanban-column {
+  border: 1px solid;
+  border-radius: 10px;
+  padding: 14px;
+
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+
+  .column-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+
+    h2 {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .count {
+      background: #ffffff;
+      padding: 3px 8px;
+      border-radius: 12px;
+      font-size: 12px;
+    }
+  }
+
+  .column-content {
+ display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+  padding-right: 2px;
+  }
+}
+
+.saved {
+  background: #f9fafb;
+  border-color: #d1d5db;
+}
+
+.applied {
+  background: #eff6ff;
+  border-color: #93c5fd;
+}
+
+.interview {
+  background: #faf5ff;
+  border-color: #d8b4fe;
+}
+
+.offer {
+  background: #f0fdf4;
+  border-color: #86efac;
+}
+
+.rejected {
+  background: #fff1f2;
+  border-color: #fda4af;
+}
+
+
+.application-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-left: 3px solid #d1d5db;
+  border-radius: 9px;
+  padding: 14px;
+  flex-shrink: 0;
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+    }
+  }
+
+  .position {
+    color: #6b7280;
+    font-size: 13px;
+    margin: 6px 0 14px;
+  }
+
+  .location,
+  .date {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #6b7280;
+    margin: 10px 0;
+  }
+
+  .salary {
+    color: #16a34a;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .description {
+    font-size: 13px;
+    color: #6b7280;
+    line-height: 1.5;
+  }
+
+  .card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #f3f4f6;
+    padding-top: 12px;
+
+    span {
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+
+    a {
+      color: #2563eb;
+      font-size: 13px;
+      text-decoration: none;
+    }
+  }
+}
+
+.high {
+  color: #dc2626;
+  background: #fef2f2;
+}
+
+.medium {
+  color: #d97706;
+  background: #fffbeb;
+}
+
+.low {
+  color: #6b7280;
+  background: #f3f4f6;
+}
+
+.sponsorship-tag {
+  background: #eff6ff;
+  color: #2563eb;
+  font-size: 11px;
+  padding: 4px 6px;
+  border-radius: 4px;
+}
+
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 1000;
+  
+}
+
+.job-modal {
+  width: 100%;
+  max-width: 650px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 28px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+  margin-top: 120px;
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 24px;
+
+    h2 {
+      font-size: 24px;
+      margin: 0 0 8px;
+      color: #111827;
+    }
+
+    p {
+      color: #6b7280;
+      margin: 0;
+      font-size: 14px;
+    }
+  }
+
+  .close-btn {
+    border: none;
+    background: transparent;
+    font-size: 28px;
+    cursor: pointer;
+    color: #6b7280;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    label {
+      font-size: 14px;
+      font-weight: 500;
+      color: #374151;
+    }
+
+    input:not([type="checkbox"]),
+    select,
+    textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 11px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+      background: #ffffff;
+
+      &:focus {
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+      }
+    }
+
+    textarea {
+      resize: vertical;
+    }
+  }
+
+  .full-width {
+    grid-column: 1 / -1;
+  }
+
+  .checkbox-group {
+    justify-content: center;
+
+    label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+  }
+
+  .modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid #e5e7eb;
+
+    button {
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+  }
+
+  .cancel-btn {
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    color: #374151;
+  }
+
+  .save-btn {
+    background: #2563eb;
+    color: white;
+    border: none;
+
+    &:hover {
+      background: #1d4ed8;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .job-modal {
+    padding: 20px;
+
+    .form-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .full-width {
+      grid-column: auto;
+    }
+  }
+}
+
+@media (max-width: 1200px) {
+  .kanban-board {
+    grid-template-columns: repeat(5, 260px);
+  }
+}
+
+@media (max-width: 768px) {
+  .page-header {
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .filters {
+    gap: 8px;
+  }
+
+  .kanban-board {
+    height: calc(100vh - 250px);
+  }
+}

@@ -1,0 +1,227 @@
+<div class="job-tracker">
+    <div class="page-header">
+        <div class="header-info">
+             <h1>Job Application Tracker</h1>
+             <p>Manage and track your job applications with ease</p>
+        </div>
+    
+        <button class="add-job-btn" (click)="openAddJobModal()" >
+            <svg lucidePlus></svg> 
+            Add Job
+        </button>
+    </div>
+    <div class="filters">
+        <button class="filter-btn">
+            <svg lucideListFilter></svg>
+            Filters
+        </button> 
+         <button class="filter-btn">H1B Sponsorship </button>
+         <select>
+            <option>All Companies</option>
+            <option>Google</option>
+            <option>Meta</option>
+            <option>Apple</option>
+            <option>Microsoft</option>
+            <option>Amazon</option>
+            <option>Netflix</option>
+         </select>
+         <select>
+            <option>All Priorities</option>
+            <option>High</option>
+            <option>Medium</option>
+            <option>Low</option>
+        </select>
+
+    </div>
+    <div class="kanban-board">
+        @for(column of columns; track column.title){
+            <div class="kanban-column" [ngClass]="column.color">
+                <div class="column-header">
+                    <h2>{{ column.title }}</h2>
+                    <span class="count">
+                        {{ column.applications.length }}
+                    </span>
+                </div>
+                <div class="column-content">
+                    @for(application of column.applications; track application.company){
+                        <div class="application-card">
+                            <div class="card-header">
+                                <h3>{{ application.company }}</h3>
+
+                                @if (application.sponsorship) {
+                                <span class="sponsorship-tag">H1B</span>
+                                }
+
+                        </div>
+                        <p class="position"> {{ application.position }}</p>
+                        <p class="location"> <svg lucideMapPin></svg> {{ application.location }} </p>
+                        <p class="date"> <svg lucideCalendar> </svg>{{ application.date }}</p>
+                         @if (application.salary) {
+                            <p class="salary">{{ application.salary }}</p>
+                        }
+                         <p class="description">{{ application.description }} </p>
+                         <div class="card-footer">
+                            <span [ngClass]="application.priority">
+                            {{ application.priority }}
+                            </span>
+
+                            <a href="#">View ↗</a>
+                        </div>
+                        </div>
+                    }
+
+                </div>
+
+            </div>
+        }
+    </div>
+</div>
+
+
+<!-- Add Job Modal -->
+@if (showAddJobModal()) {
+  <div class="modal-overlay" (click)="closeAddJobModal()">
+
+    <div class="job-modal" (click)="$event.stopPropagation()">
+
+      <div class="modal-header">
+        <div>
+          <h2>Add Job Application</h2>
+          <p>Keep track of your next opportunity.</p>
+        </div>
+
+        <button class="close-btn"
+                type="button"
+                (click)="closeAddJobModal()">
+          &times;
+        </button>
+      </div>
+
+      <form (ngSubmit)="saveJob()">
+
+        <div class="form-grid">
+
+          <div class="form-group">
+            <label>Company Name *</label>
+            <input
+              type="text"
+              name="company"
+              [(ngModel)]="newJob.company"
+              placeholder="e.g. Google"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Job Title *</label>
+            <input
+              type="text"
+              name="position"
+              [(ngModel)]="newJob.position"
+              placeholder="e.g. Software Engineer"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Location</label>
+            <input
+              type="text"
+              name="location"
+              [(ngModel)]="newJob.location"
+              placeholder="e.g. Chicago, IL"
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Application Date</label>
+            <input
+              type="date"
+              name="date"
+              [(ngModel)]="newJob.date"
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Salary Range</label>
+            <input
+              type="text"
+              name="salary"
+              [(ngModel)]="newJob.salary"
+              placeholder="e.g. $100k - $140k"
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Status</label>
+            <select
+              name="status"
+              [(ngModel)]="selectedStatus">
+
+              @for (column of columns; track column.title) {
+                <option [value]="column.title">
+                  {{ column.title }}
+                </option>
+              }
+
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Priority</label>
+            <select
+              name="priority"
+              [(ngModel)]="newJob.priority">
+
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+
+            </select>
+          </div>
+
+          <div class="form-group checkbox-group">
+            <label>
+              <input
+                type="checkbox"
+                name="sponsorship"
+                [(ngModel)]="newJob.sponsorship"
+              />
+              H1B Sponsorship Available
+            </label>
+          </div>
+
+          <div class="form-group full-width">
+            <label>Notes</label>
+            <textarea
+              name="description"
+              [(ngModel)]="newJob.description"
+              rows="4"
+              placeholder="Add notes about the application...">
+            </textarea>
+          </div>
+
+        </div>
+
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="cancel-btn"
+            (click)="closeAddJobModal()">
+            Cancel
+          </button>
+
+          <button
+            type="submit"
+            class="save-btn"
+            [disabled]="!newJob.company.trim() ||
+                       !newJob.position.trim()">
+            Save Application
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+}

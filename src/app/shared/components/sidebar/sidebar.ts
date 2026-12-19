@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 import { LucideBriefcaseBusiness, LucideChartNoAxesCombined, LucideClock, LucideFileText, LucideLayoutDashboard, LucideLogOut, LucideMessageSquare, LucideSettings, LucideUsers } from '@lucide/angular';
 
 @Component({
@@ -11,7 +12,7 @@ import { LucideBriefcaseBusiness, LucideChartNoAxesCombined, LucideClock, Lucide
     LucideMessageSquare,
     LucideChartNoAxesCombined,
     LucideSettings,
-    LucideLogOut],
+    LucideLogOut, RouterLink, RouterLinkActive],
   templateUrl: './sidebar.html',
   styleUrl: './sidebar.scss',
 })
