@@ -1,0 +1,617 @@
+//  margin-left: 290px;
+//   margin-top: 86px;
+
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin-left: 290px;
+  margin-top: 86px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.opt-page {
+  width: 100%;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  background: #f8fafc;
+  color: #111827;
+}
+
+/* Page Header */
+
+.page-header {
+  h1 {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 0 0 6px;
+    color: #111827;
+  }
+
+  p {
+    font-size: 14px;
+    color: #6b7280;
+    margin: 0;
+  }
+}
+
+/* Alerts */
+
+.alerts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.alert-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 10px;
+  border-left: 3px solid;
+
+  h3 {
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0 0 6px;
+  }
+
+  p {
+    font-size: 12px;
+    line-height: 1.6;
+    color: #4b5563;
+    margin: 0;
+  }
+}
+
+.unemployment-alert {
+  background: #fffbeb;
+  border-left-color: #f59e0b;
+
+  .alert-icon {
+    color: #d97706;
+  }
+}
+
+.stem-alert {
+  background: #eff6ff;
+  border-left-color: #3b82f6;
+
+  .alert-icon {
+    color: #2563eb;
+  }
+}
+
+.alert-icon {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* Statistics */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.stat-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+
+  h2 {
+    font-size: 25px;
+    font-weight: 700;
+    margin: 12px 0 4px;
+    color: #111827;
+  }
+
+  p {
+    font-size: 13px;
+    color: #6b7280;
+    margin: 0;
+  }
+}
+
+.stat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.stat-icon {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  font-size: 21px;
+
+  &.blue {
+    color: #2563eb;
+    background: #dbeafe;
+  }
+
+  &.purple {
+    color: #9333ea;
+    background: #f3e8ff;
+  }
+
+  &.green {
+    color: #16a34a;
+    background: #dcfce7;
+  }
+
+  &.yellow {
+    color: #d97706;
+    background: #fef3c7;
+  }
+}
+
+.active-status {
+  font-size: 12px;
+  font-weight: 500;
+  color: #16a34a;
+}
+
+/* Common Cards */
+
+.content-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 22px;
+  min-width: 0;
+
+  h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 22px;
+    color: #111827;
+  }
+}
+
+/* OPT Progress */
+
+.progress-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: #6b7280;
+  margin-bottom: 12px;
+}
+
+.progress-track {
+  width: 100%;
+  height: 9px;
+  background: #e5e7eb;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #2563eb, #6338f5);
+  border-radius: 20px;
+  transition: width 0.3s ease;
+}
+
+.progress-dates {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+/* Timeline Milestones */
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+}
+
+.timeline-item {
+  display: flex;
+  gap: 12px;
+  min-height: 88px;
+}
+
+.timeline-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 24px;
+  flex-shrink: 0;
+}
+
+.milestone-icon {
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  z-index: 1;
+
+  &.completed {
+    background: #22c55e;
+    color: #ffffff;
+  }
+
+  &.current {
+    background: #3b82f6;
+    color: #ffffff;
+  }
+
+  &.upcoming {
+    background: #f59e0b;
+    color: #ffffff;
+  }
+
+  &.future {
+    background: #e5e7eb;
+    color: #6b7280;
+  }
+}
+
+.timeline-line {
+  width: 2px;
+  flex: 1;
+  min-height: 50px;
+  background: #e5e7eb;
+}
+
+.milestone-content {
+  padding-bottom: 24px;
+
+  h3 {
+    font-size: 14px;
+    font-weight: 600;
+    margin: 2px 0 6px;
+    color: #111827;
+  }
+
+  p {
+    font-size: 12px;
+    color: #6b7280;
+    margin: 0 0 5px;
+  }
+}
+
+.milestone-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.milestone-date {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.current-badge {
+  font-size: 10px;
+  color: #2563eb;
+  background: #dbeafe;
+  padding: 3px 7px;
+  border-radius: 4px;
+}
+
+/* Deadlines + Documents */
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+.section-heading {
+  h2 {
+    margin-bottom: 22px;
+  }
+}
+
+/* Deadline Cards */
+
+.deadline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.deadline-item {
+  padding: 18px;
+  border-radius: 10px;
+  border-left: 4px solid;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  &.danger {
+    background: #fef2f2;
+    border-left-color: #f43f5e;
+  }
+
+  &.warning {
+    background: #fffbeb;
+    border-left-color: #f59e0b;
+  }
+
+  p {
+    color: #6b7280;
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0;
+  }
+}
+
+.deadline-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+
+  h3 {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+    margin: 0;
+  }
+}
+
+.deadline-badge {
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+
+  &.danger {
+    background: #fee2e2;
+    color: #dc2626;
+  }
+
+  &.warning {
+    background: #fef3c7;
+    color: #b45309;
+  }
+}
+
+.deadline-date {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+  color: #374151;
+
+  span {
+    font-size: 18px;
+    color: #64748b;
+  }
+}
+
+/* Documents */
+
+.document-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.document-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  min-width: 0;
+}
+
+.document-icon {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  font-size: 24px;
+
+  &.valid-icon {
+    background: #dcfce7;
+    color: #16a34a;
+  }
+
+  &.pending-icon {
+    background: #fef3c7;
+    color: #d97706;
+  }
+}
+
+.document-info {
+  flex: 1;
+  min-width: 0;
+
+  h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0 0 5px;
+    color: #111827;
+  }
+
+  p {
+    font-size: 13px;
+    color: #6b7280;
+    margin: 0;
+  }
+}
+
+.document-badge {
+  padding: 7px 11px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+
+  &.valid {
+    background: #dcfce7;
+    color: #15803d;
+  }
+
+  &.pending {
+    background: #fef3c7;
+    color: #b45309;
+  }
+}
+
+/* Unemployment Tracker */
+
+.unemployment-tracker {
+
+  h2 {
+    margin-bottom: 22px;
+  }
+
+  p {
+    font-size: 14px;
+    color: #6b7280;
+    margin: 18px 0 0;
+
+    strong {
+      color: #374151;
+    }
+  }
+}
+
+.tracker-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: #6b7280;
+  margin-bottom: 12px;
+
+  strong {
+    font-weight: 500;
+  }
+}
+
+.tracker-progress {
+  width: 100%;
+  height: 14px;
+  background: #e5e7eb;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.tracker-progress-fill {
+  height: 100%;
+  background: #f59e0b;
+  border-radius: 20px;
+  transition: width 0.3s ease;
+}
+
+
+/* Responsive Design */
+
+@media (max-width: 1000px) {
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .details-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+@media (max-width: 650px) {
+
+  .opt-page {
+    padding: 16px;
+    gap: 18px;
+  }
+
+  .alerts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .content-card {
+    padding: 18px 16px;
+  }
+
+  .stat-card {
+    padding: 14px;
+  }
+
+  .stat-card h2 {
+    font-size: 22px;
+  }
+
+  .progress-dates {
+    flex-wrap: wrap;
+  }
+
+  .document-item {
+    padding: 12px;
+    gap: 9px;
+  }
+
+  .document-info h3 {
+    font-size: 14px;
+  }
+
+  .document-info p {
+    font-size: 11px;
+  }
+
+  .document-badge {
+    padding: 5px 7px;
+    font-size: 10px;
+  }
+
+  .deadline-header h3 {
+    font-size: 14px;
+  }
+
+}
+
+@media (max-width: 380px) {
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+}

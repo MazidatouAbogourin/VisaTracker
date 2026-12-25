@@ -1,0 +1,252 @@
+
+<div class="opt-page">
+
+  <!-- PAGE HEADER -->
+  <header class="page-header">
+    <div>
+      <h1>OPT/STEM Timeline</h1>
+      <p>Track your visa timeline and never miss important deadlines.</p>
+    </div>
+  </header>
+
+
+  <!-- ALERTS -->
+  <section class="alerts-grid">
+
+    <div class="alert-card unemployment-alert">
+      <div class="alert-icon">
+        <svg lucideAlertTriangle></svg>
+      </div>
+      <div>
+        <h3>Unemployment Days Alert</h3>
+        <p>
+          You have used 35 out of 90 allowed unemployment days.
+          Be mindful of gaps in employment.
+        </p>
+      </div>
+    </div>
+
+    <div class="alert-card stem-alert">
+      <div class="alert-icon"><svg lucideAlertCircle></svg></div>
+      <div>
+        <h3>STEM Extension Eligibility</h3>
+        <p>
+          Your degree qualifies for a 24-month STEM OPT extension.
+          Start preparing your application.
+        </p>
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- STATISTICS -->
+  <section class="stats-grid">
+
+    @for (stat of stats; track stat.title) {
+      <article class="stat-card">
+
+        <div class="stat-header">
+          <div class="stat-icon" [class]="stat.color">
+            {{ stat.icon }}
+          </div>
+
+          @if (stat.status) {
+            <span class="active-status">{{ stat.status }}</span>
+          }
+        </div>
+
+        <h2>{{ stat.value }}</h2>
+        <p>{{ stat.title }}</p>
+
+      </article>
+    }
+
+  </section>
+
+
+  <!-- OPT PROGRESS -->
+  <section class="content-card progress-section">
+
+    <h2>OPT Timeline Progress</h2>
+
+    <div class="progress-info">
+      <span>OPT Period Progress</span>
+      <span>{{ progress }}% Complete</span>
+    </div>
+
+    <div class="progress-track">
+      <div
+        class="progress-fill"
+        [style.width.%]="progress">
+      </div>
+    </div>
+
+    <div class="progress-dates">
+      <span>Start: July 1, 2025</span>
+      <span>End: June 30, 2026</span>
+    </div>
+
+  </section>
+
+
+  <!-- TIMELINE MILESTONES -->
+  <section class="content-card timeline-section">
+
+    <h2>Timeline Milestones</h2>
+
+    <div class="timeline">
+
+      @for (milestone of milestones; track milestone.title; let last = $last) {
+
+        <div class="timeline-item">
+
+          <div class="timeline-left">
+
+            <div class="milestone-icon" [class]="milestone.status">
+              {{ milestone.icon }}
+            </div>
+
+            @if (!last) {
+              <div class="timeline-line"></div>
+            }
+
+          </div>
+
+          <div class="milestone-content">
+
+            <div class="milestone-heading">
+              <h3>{{ milestone.title }}</h3>
+
+              @if (milestone.current) {
+                <span class="current-badge">Current</span>
+              }
+            </div>
+
+            <p>{{ milestone.description }}</p>
+            <span class="milestone-date">{{ milestone.date }}</span>
+
+          </div>
+
+        </div>
+
+      }
+
+    </div>
+
+  </section>
+
+
+  <!-- DEADLINES AND DOCUMENTS -->
+  <section class="details-grid">
+
+    <!-- IMPORTANT DEADLINES -->
+    <div class="content-card">
+
+      <div class="section-heading">
+        <h2>Important Deadlines</h2>
+      </div>
+
+      <div class="deadline-list">
+
+        @for (deadline of deadlines; track deadline.title) {
+
+          <article class="deadline-item" [class]="deadline.level">
+
+            <div class="deadline-header">
+              <h3>{{ deadline.title }}</h3>
+
+              <span class="deadline-badge" [class]="deadline.level">
+                {{ deadline.daysLeft }} days
+              </span>
+            </div>
+
+            <p>{{ deadline.description }}</p>
+
+            <div class="deadline-date">
+              <span><svg lucideCalendar></svg></span>
+              <strong>{{ deadline.date }}</strong>
+            </div>
+
+          </article>
+
+        }
+
+      </div>
+
+    </div>
+
+
+    <!-- DOCUMENT STATUS -->
+    <div class="content-card">
+
+      <div class="section-heading">
+        <h2>Documents Status</h2>
+      </div>
+
+      <div class="document-list">
+
+        @for (document of documents; track document.name) {
+
+          <article class="document-item">
+
+            <div
+              class="document-icon"
+              [class.valid-icon]="document.status === 'Valid'"
+              [class.pending-icon]="document.status === 'Pending'">
+
+             <svg lucideList></svg>
+
+            </div>
+
+            <div class="document-info">
+              <h3>{{ document.name }}</h3>
+              <p>{{ document.expiration }}</p>
+            </div>
+
+            <span
+              class="document-badge"
+              [class.valid]="document.status === 'Valid'"
+              [class.pending]="document.status === 'Pending'">
+
+              {{ document.status }}
+
+            </span>
+
+          </article>
+
+        }
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- UNEMPLOYMENT DAYS TRACKER -->
+  <section class="content-card unemployment-tracker">
+
+    <h2>Unemployment Days Tracker</h2>
+
+    <div class="tracker-info">
+      <span>Days Used</span>
+      <strong>{{ unemploymentDaysUsed }} / {{ unemploymentLimit }} days</strong>
+    </div>
+
+    <div class="tracker-progress">
+      <div
+        class="tracker-progress-fill"
+        [style.width.%]="unemploymentPercentage">
+      </div>
+    </div>
+
+    <p>
+      You have
+      <strong>{{ unemploymentDaysRemaining }} days</strong>
+      of allowed unemployment remaining during your OPT period.
+    </p>
+
+  </section>
+
+</div>
