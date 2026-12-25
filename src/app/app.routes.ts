@@ -5,6 +5,8 @@ import { SignupPage } from './features/auth/signup-page/signup-page';
 import { Dashboard } from './features/dashboard/dashboard/dashboard';
 import { JobTracker } from './features/jobs/job-tracker/job-tracker';
 import { MainLayout } from './shared/main-layout/main-layout';
+import { ResumeAnalyzer } from './features/resume/resume-analyzer/resume-analyzer';
+import { NetworkingCrm } from './features/networking/networking-crm/networking-crm';
 
 export const routes: Routes = [
     {path: '', component: HomePage},
@@ -13,7 +15,9 @@ export const routes: Routes = [
     {path:  '', component:MainLayout, 
         children: [
             {path: 'welcome', component: Dashboard},
-            {path:'jobTracker', component: JobTracker}
+            {path:'jobTracker', component: JobTracker},
+            {path: 'resumeAnalyzer', component: ResumeAnalyzer},
+            {path: 'networking', component: NetworkingCrm}
         ]
     },
     
