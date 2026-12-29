@@ -155,4 +155,8 @@ export class JobTracker {
      this.closeAddJobModal();
   }
 
+  onClickView(){
+    
+  }
+
 }

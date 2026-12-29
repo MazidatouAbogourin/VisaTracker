@@ -4,7 +4,7 @@
 <main class="dashboard-main">
   <!-- <app-topbar></app-topbar> -->
    <section class="dashboard-content">
-      <app-welcome-banner></app-welcome-banner>
+      <app-welcome-banner (isOpen)="onStartApp($event)"></app-welcome-banner>
       <app-dashboard-stats></app-dashboard-stats>
       <div class="dashboard-charts">
         <app-application-trend></app-application-trend>
@@ -17,3 +17,7 @@
     </section>
   </main>
 </div>
+@if(isStart()){
+<app-opt-profile-modal (closeModal)="onClickCloseModal()"
+(saveProfile)="onSaveProfile($event)"></app-opt-profile-modal>
+}

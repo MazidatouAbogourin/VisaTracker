@@ -1,0 +1,384 @@
+
+:host {
+  display: block;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(3px);
+}
+
+.opt-modal {
+  width: 100%;
+  max-width: 780px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(15, 23, 42, 0.2);
+  overflow: hidden;
+}
+
+/* HEADER */
+
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 24px 28px;
+  border-bottom: 1px solid #f1f5f9;
+
+  .header-icon {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: #e8efff;
+    border-radius: 14px;
+    color: #2563eb;
+    font-size: 28px;
+  }
+
+  .header-content {
+    flex: 1;
+
+    h2 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #64748b;
+    }
+  }
+
+  .close-btn {
+    border: none;
+    background: transparent;
+    font-size: 28px;
+    color: #64748b;
+    cursor: pointer;
+    padding: 0 4px;
+
+    &:hover {
+      color: #111827;
+    }
+  }
+}
+
+/* PROGRESS STEPS */
+
+.progress-steps {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 28px;
+
+  .step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #94a3b8;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+
+    .step-number {
+      width: 26px;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: #64748b;
+      font-size: 12px;
+    }
+
+    &.active {
+      color: #2563eb;
+
+      .step-number {
+        background: #2563eb;
+        color: #ffffff;
+      }
+    }
+  }
+
+  .step-line {
+    flex: 1;
+    height: 1px;
+    background: #dbeafe;
+  }
+}
+
+/* FORM */
+
+form {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+}
+
+.modal-body {
+  padding: 0 28px 24px;
+  overflow-y: auto;
+}
+
+/* SECTIONS */
+
+.form-section {
+  margin-bottom: 20px;
+  border: 1px solid #dbeafe;
+  border-radius: 10px;
+  overflow: hidden;
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background: #eff6ff;
+
+    .section-icon {
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9px;
+      font-size: 18px;
+    }
+
+    .student-icon {
+      color: #2563eb;
+      background: #dbeafe;
+    }
+
+    .opt-icon {
+      color: #059669;
+      background: #d1fae5;
+    }
+
+    .employment-icon {
+      color: #7c3aed;
+      background: #ede9fe;
+    }
+
+    h3 {
+      margin: 0 0 4px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    p {
+      margin: 0;
+      font-size: 12px;
+      color: #64748b;
+    }
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    padding: 20px 16px;
+  }
+}
+
+/* INPUT FIELDS */
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+
+  label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+
+    span {
+      color: #ef4444;
+    }
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    padding: 11px 12px;
+    font-size: 13px;
+    color: #1e293b;
+    background: #ffffff;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+
+    &:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+    }
+
+    &::placeholder {
+      color: #94a3b8;
+    }
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 80px;
+    font-family: inherit;
+  }
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+/* INFO MESSAGE */
+
+.info-message {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 16px;
+  margin-bottom: 8px;
+  background: #eff6ff;
+  border-radius: 8px;
+  color: #2563eb;
+
+  i {
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  p {
+    margin: 0;
+    font-size: 12px;
+  }
+}
+
+/* FOOTER */
+
+.modal-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 28px;
+  border-top: 1px solid #e2e8f0;
+  background: #ffffff;
+
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-secondary {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+
+    &:hover {
+      background: #f8fafc;
+    }
+  }
+
+  .btn-primary {
+    background: #315cf5;
+    border: 1px solid #315cf5;
+    color: #ffffff;
+
+    &:hover {
+      background: #2449d8;
+    }
+  }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+  .modal-overlay {
+    padding: 12px;
+  }
+
+  .opt-modal {
+    max-height: 95vh;
+  }
+
+  .modal-header {
+    padding: 18px;
+
+    .header-icon {
+      width: 44px;
+      height: 44px;
+      font-size: 22px;
+    }
+
+    .header-content h2 {
+      font-size: 18px;
+    }
+  }
+
+  .progress-steps {
+    padding: 16px;
+    gap: 6px;
+
+    .step {
+      font-size: 10px;
+      gap: 5px;
+
+      .step-number {
+        width: 22px;
+        height: 22px;
+      }
+    }
+  }
+
+  .modal-body {
+    padding: 0 16px 18px;
+  }
+
+  .form-section .form-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 16px;
+  }
+
+  .full-width {
+    grid-column: auto;
+  }
+
+  .modal-footer {
+    padding: 16px;
+  }
+}

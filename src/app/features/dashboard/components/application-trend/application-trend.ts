@@ -16,16 +16,16 @@ export class ApplicationTrend {
         data: [5, 12, 8, 18, 14, 22],
         borderColor: '#3478f6',
         tension: 0.4,
-      pointRadius: 4,
-       borderWidth: 2,
+        pointRadius: 4,
+        borderWidth: 2,
       },
       {
         label: 'Interviews',
         data: [1, 3, 2, 6, 4, 9],
         borderColor: '#10b981',
         tension: 0.4,
-    pointRadius: 4,
-    borderWidth: 2,
+        pointRadius: 4,
+        borderWidth: 2,
       },
     ],
   };
@@ -38,7 +38,13 @@ export class ApplicationTrend {
   plugins: {
     legend: {
       display: true,
-      position: 'bottom' as const
+      position: 'bottom' as const,
+       labels: {
+      boxWidth: 10,
+      boxHeight: 10,
+      usePointStyle: true,
+      pointStyle: 'rect'
+    }
     },
     tooltip: {
       enabled: true

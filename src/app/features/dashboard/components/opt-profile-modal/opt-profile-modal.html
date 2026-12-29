@@ -1,0 +1,227 @@
+<div class="modal-overlay" (click)="close()">
+    <div class="opt-modal" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+            <div class="header-icon">
+                <svg lucideGraduationCap></svg>
+            </div>
+            <div class="header-content">
+                <h2>Set Up Your OPT Profile</h2>
+                <p>
+                    Add your OPT and emploumet details so we can calculate dates,
+                     track deadlines and provide personalized reminders
+                </p>
+            </div>
+            <button
+            type="button"
+            class="close-btn"
+            aria-label="Close Modal"
+            click="close()">
+
+            </button>
+        </div>
+        <div class="progress-steps">
+
+            <div class="step acitve">
+                <span class="step-number">1</span>
+                <span>Student Information</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step acive">
+                <span class="step-number">2</span>
+                <span>OPT Details</span>
+            </div>
+            <div class="step-line"></div>
+            <div class="step active">
+                <span class="step-number">3</span>
+                <span>Employment</span>
+            </div>
+        </div>
+
+        <form [formGroup]="optProfileForm" (ngSubmit)="onSubmit()">
+            <div class="modal-body">
+                <section class="form-section" formGroupName="student">
+                    <div class="section-header">
+                        <div class="section-icon student-icon">
+                            <svg lucideUserRound></svg>
+                        </div>
+                        <div>
+                            <h3>Student Information</h3>
+                            <p>Your academic details</p>
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label for="degreeLevel"> Degree Level <span>*</span></label>
+                            <select  id="degreeLevel" formControlName="degreeLevel">
+                                <option value="">Select degree level</option>
+                                <option value="Bachelor">Bachelor's</option>
+                                <option value="Master">Master's</option>
+                                <option value="Doctorate">Doctorate</option>
+                                <option value="">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="degreeMajor"> Degree / Major <span>*</span></label>
+                            <input type="text"
+                            id="degreeMajor"
+                            formControlName="degreeMajor"
+                            placeholder="e.g. Computer Science">
+                        </div>
+                        <div class="form-field">
+                            <label for="cipCode">CIP Code</label>
+                            <input type="text"
+                            id="cipCode"
+                            formControlName="cipCode"
+                            placeholder="e.g 11.0701">
+                        </div>
+
+                        <div class="form-field">
+                            <label for="university">University <span>*</span></label>
+                            <input
+                                id="university"
+                                type="text"
+                                formControlName="university"
+                                placeholder="Enter your university">
+                        </div>
+                        <div class="form-field">
+                            <label for="programEndDate">Program End Date <span>*</span></label>
+                            <input
+                                id="programEndDate"
+                                type="date"
+                                formControlName="programEndDate">
+                        </div>
+
+                    </div>
+                </section>
+                <section class="form-section" formGroupName="opt">
+                    <div class="section-header">
+                        <div class="section-icon opt-icon">
+                            <svg lucideBriefcaseBusiness></svg>
+                        </div>
+                        <div>
+                            <h3>OPT Details</h3>
+                            <p>Your OPT application and EAD information</p>
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                         <div class="form-field">
+                                <label for="optType">OPT Type <span>*</span></label>
+                                <select id="optType" formControlName="optType">
+                                    <option value="Post-Completion">Post-Completion</option>
+                                    <option value="Pre-Completion">Pre-Completion</option>
+                                </select>
+                        </div>
+                        <div class="form-field">
+                             <label for="applicationFilingDate">OPT Application Filing Date <span>*</span> </label>
+                             <input
+                                id="applicationFillingDate"
+                                type="date"
+                                formControlName="applicationFillingdate">
+                         </div>
+
+                        <div class="form-field">
+                                 <label for="dsoRecommendationDate"> DSO Recommendation Date <span>*</span></label>
+
+                                <input
+                                    id="dsoRecommendationDate"
+                                    type="date"
+                                    formControlName="dsoRecommendationDate">
+                        </div>
+                        <div class="form-field">
+                                <label for="requestedStartDate">Requested OPT Start Date</label>
+                                <input
+                                    id="requestedStartDate"
+                                    type="date"
+                                    formControlName="requestedStartDate">
+                        </div>
+                       <div class="form-field">
+                            <label for="eadStartDate">Actual EAD Start Date <span>*</span></label>
+
+                            <input
+                                id="eadStartDate"
+                                type="date"
+                                formControlName="eadStartDate">
+                        </div> 
+                        <div class="form-field">
+                            <label for="eadEndDate">EAD Expiration Date <span>*</span></label>
+
+                            <input
+                                id="eadEndDate"
+                                type="date"
+                                formControlName="eadEndDate">
+                         </div>
+
+                    </div>
+
+                </section>
+                <section class="form-section" formGroupName="employment">
+                    <div class="section-header">
+                        <div class="section-icon employment-icon">
+                            <svg lucideBuilding></svg>
+                        </div>
+                         <div>
+                            <h3>Employment Information</h3>
+                            <p>Your current employment details</p>
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-field">
+                              <label for="employmentStatus">Employment Status <span>*</span> </label>
+                            <select
+                                id="employmentStatus"
+                                formControlName="employmentStatus">
+
+                                <option value="Not Employed">Not Employed</option>
+                                <option value="Employed">Employed</option>
+                            </select>
+                        </div>
+                      <div class="form-field">
+                            <label for="employmentStartDate">Employment Start Date</label>
+                            <input
+                                id="employmentStartDate"
+                                type="date"
+                                formControlName="employmentStartDate">
+                      </div> 
+                        <div class="form-field">
+                            <label for="employerName">Employer Name</label>
+                            <input
+                                id="employerName"
+                                type="text"
+                                formControlName="employerName"
+                                placeholder="Enter employer name">
+                        </div>
+                         <div class="form-field full-width">
+                            <label for="notes">Notes (Optional)</label>
+                            <textarea
+                                id="notes"
+                                formControlName="notes"
+                                rows="3"
+                                placeholder="Any additional information about your employment or OPT status...">
+                            </textarea>
+                        </div>
+
+
+                    </div>
+
+                </section>
+                <div class="info-message">
+                    <svg lucideInfo></svg>
+                    <p>You can update this information anytime from your profile settings.</p>
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                <button
+                type="button"
+                class="btn-secondary"
+                (click)="close()">Cancel</button>
+
+                <button type="submit" class="btn-primary">
+                    Save OPT Profile <svg lucideArrowRight></svg>
+                </button>
+            </div>
+        </form>
+
+    </div>
+
+</div>
