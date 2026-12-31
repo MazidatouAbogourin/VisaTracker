@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
-import { Component, signal } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { Component, inject, signal } from '@angular/core';
+import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { LucideCalendar, LucideListFilter, LucideMapPin, LucidePlus } from '@lucide/angular';
 interface JobApplication {
   company: string;
@@ -11,6 +11,7 @@ interface JobApplication {
   description: string;
   priority: string;
   sponsorship: boolean;
+  
 }
 
 interface JobColumn {
@@ -20,7 +21,7 @@ interface JobColumn {
 }
 @Component({
   selector: 'app-job-tracker',
-  imports: [CommonModule, LucidePlus, LucideListFilter, LucideMapPin, LucideCalendar, FormsModule],
+  imports: [CommonModule, LucidePlus, LucideListFilter, LucideMapPin, LucideCalendar, ReactiveFormsModule],
   templateUrl: './job-tracker.html',
   styleUrl: './job-tracker.scss',
 })
@@ -116,47 +117,79 @@ export class JobTracker {
   applications: []
 }
   ];
+  private fb = inject(FormBuilder).nonNullable;
+  jobForm = this.fb.group({
+  company: ['', Validators.required],
+  position: ['', Validators.required],
+  location: [''],
+  date: [''],
+  salary: [''],
+  status: ['Saved', Validators.required],
+  priority: ['Medium'],
+  sponsorship: [false],
+  description: ['']
+});
   showAddJobModal = signal<boolean>(false);
-  newJob: JobApplication = this.emptyJob();
+  selectedJob = signal< JobApplication | null>(null);
+  showViewJobModal = signal<boolean>(false);
+  
   selectedStatus = signal<string>('Saved');
-  emptyJob(): JobApplication{
-     return {
-      company: '',
-      position: '',
-      location: '',
-      date: '',
-      salary: '',
-      description: '',
-      priority: 'Medium',
-      sponsorship: false
-    };
+  openAddJobModal() {
+  this.jobForm.reset({
+    company: '',
+    position: '',
+    location: '',
+    date: '',
+    salary: '',
+    status: 'Saved',
+    priority: 'Medium',
+    sponsorship: false,
+    description: ''
+  });
 
-  }
-  openAddJobModal(){
-    this.newJob = this.emptyJob();
-    this.selectedStatus.set('Saved');
-    this.showAddJobModal.set(true);
-
-  }
-  closeAddJobModal(){
-   this.showAddJobModal.set(false);
-  }
-  saveJob(){
-    if(!this.newJob.company.trim() || !!this.newJob.position.trim()){
-      return;
-    }
-    const column= this.columns.find(col=> col.title == this.selectedStatus());
-    if (column) {
-      column.applications.unshift({
-        ...this.newJob
-      });
-    }
-
-     this.closeAddJobModal();
+  this.showAddJobModal.set(true);
+}
+closeAddJobModal() {
+  this.showAddJobModal.set(false);
+}
+saveJob() {
+  if (this.jobForm.invalid) {
+    this.jobForm.markAllAsTouched();
+    return;
   }
 
-  onClickView(){
-    
+  const formValue = this.jobForm.getRawValue();
+
+  const { status, ...jobData } = formValue;
+
+  const newJob: JobApplication = {
+    ...jobData,
+    priority: jobData.priority as JobApplication['priority']
+  };
+
+  const column = this.columns.find(
+    col => col.title === status
+  );
+
+  if (column) {
+    column.applications.unshift(newJob);
+  }
+
+  this.closeAddJobModal();
+}
+closeViewJobModal() {
+ this.showViewJobModal.set(false);
+  this.selectedJob.set(null);
+
+}
+  
+ 
+
+  onClickView(application: JobApplication){
+    console.log("hello");
+  this.selectedJob.set(application);
+  this.showViewJobModal.set(true);
+
   }
 
 }

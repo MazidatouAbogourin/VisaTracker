@@ -65,7 +65,7 @@
                             {{ application.priority }}
                             </span>
 
-                            <a click="onClickView()">View ↗</a>
+                            <a (click)="onClickView(application)">View ↗</a>
                         </div>
                         </div>
                     }
@@ -90,14 +90,15 @@
           <p>Keep track of your next opportunity.</p>
         </div>
 
-        <button class="close-btn"
-                type="button"
-                (click)="closeAddJobModal()">
+        <button
+          class="close-btn"
+          type="button"
+          (click)="closeAddJobModal()">
           &times;
         </button>
       </div>
 
-      <form (ngSubmit)="saveJob()">
+      <form [formGroup]="jobForm" (ngSubmit)="saveJob()">
 
         <div class="form-grid">
 
@@ -105,10 +106,8 @@
             <label>Company Name *</label>
             <input
               type="text"
-              name="company"
-              [(ngModel)]="newJob.company"
+              formControlName="company"
               placeholder="e.g. Google"
-              required
             />
           </div>
 
@@ -116,10 +115,8 @@
             <label>Job Title *</label>
             <input
               type="text"
-              name="position"
-              [(ngModel)]="newJob.position"
+              formControlName="position"
               placeholder="e.g. Software Engineer"
-              required
             />
           </div>
 
@@ -127,8 +124,7 @@
             <label>Location</label>
             <input
               type="text"
-              name="location"
-              [(ngModel)]="newJob.location"
+              formControlName="location"
               placeholder="e.g. Chicago, IL"
             />
           </div>
@@ -137,8 +133,7 @@
             <label>Application Date</label>
             <input
               type="date"
-              name="date"
-              [(ngModel)]="newJob.date"
+              formControlName="date"
             />
           </div>
 
@@ -146,37 +141,30 @@
             <label>Salary Range</label>
             <input
               type="text"
-              name="salary"
-              [(ngModel)]="newJob.salary"
+              formControlName="salary"
               placeholder="e.g. $100k - $140k"
             />
           </div>
 
           <div class="form-group">
             <label>Status</label>
-            <select
-              name="status"
-              [(ngModel)]="selectedStatus">
 
+            <select formControlName="status">
               @for (column of columns; track column.title) {
                 <option [value]="column.title">
                   {{ column.title }}
                 </option>
               }
-
             </select>
           </div>
 
           <div class="form-group">
             <label>Priority</label>
-            <select
-              name="priority"
-              [(ngModel)]="newJob.priority">
 
+            <select formControlName="priority">
               <option value="High">High</option>
               <option value="Medium">Medium</option>
               <option value="Low">Low</option>
-
             </select>
           </div>
 
@@ -184,8 +172,7 @@
             <label>
               <input
                 type="checkbox"
-                name="sponsorship"
-                [(ngModel)]="newJob.sponsorship"
+                formControlName="sponsorship"
               />
               H1B Sponsorship Available
             </label>
@@ -193,9 +180,9 @@
 
           <div class="form-group full-width">
             <label>Notes</label>
+
             <textarea
-              name="description"
-              [(ngModel)]="newJob.description"
+              formControlName="description"
               rows="4"
               placeholder="Add notes about the application...">
             </textarea>
@@ -204,6 +191,7 @@
         </div>
 
         <div class="modal-footer">
+
           <button
             type="button"
             class="cancel-btn"
@@ -214,13 +202,74 @@
           <button
             type="submit"
             class="save-btn"
-            [disabled]="!newJob.company.trim() ||
-                       !newJob.position.trim()">
+            [disabled]="jobForm.invalid">
             Save Application
           </button>
+
         </div>
 
       </form>
+
+    </div>
+  </div>
+}
+@if (showViewJobModal() && selectedJob(); as job) {
+  <div class="modal-overlay" (click)="closeViewJobModal()">
+
+    <div class="job-modal" (click)="$event.stopPropagation()">
+
+      <div class="modal-header">
+        <div>
+          <h2>{{ job.company }}</h2>
+          <p>{{ job.position }}</p>
+        </div>
+
+        <button type="button"
+                class="close-btn"
+                (click)="closeViewJobModal()">
+          &times;
+        </button>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Location</label>
+          <p>{{ job.location }}</p>
+        </div>
+
+        <div class="form-group">
+          <label>Application Date</label>
+          <p>{{ job.date }}</p>
+        </div>
+
+        <div class="form-group">
+          <label>Salary</label>
+          <p>{{ job.salary || 'Not specified' }}</p>
+        </div>
+
+        <div class="form-group">
+          <label>Priority</label>
+          <p>{{ job.priority }}</p>
+        </div>
+
+        <div class="form-group">
+          <label>Sponsorship</label>
+          <p>{{ job.sponsorship ? 'Available' : 'Not specified' }}</p>
+        </div>
+
+        <div class="form-group full-width">
+          <label>Description</label>
+          <p>{{ job.description || 'No notes added' }}</p>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="cancel-btn"
+                type="button"
+                (click)="closeViewJobModal()">
+          Close
+        </button>
+      </div>
 
     </div>
   </div>
